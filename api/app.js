@@ -1,3 +1,5 @@
+import cors from "cors";
+import { xss } from "express-xss-sanitizer";
 import "dotenv/config";
 import express from "express";
 import { errorHandler } from "./middlewares/common.middleware.js";
@@ -10,6 +12,11 @@ const PORT = process.env.PORT || 3000;
 const app = express();
 
 app.use(express.json());
+//Permet que notre navigateur puisse contacter notre API
+app.use(cors());
+
+// Permet de proteger notre API contre le XSS
+app.use(xss());
 
 app.use("/lists", listRoutes);
 app.use("/cards", cardRoutes);
