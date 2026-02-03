@@ -37,10 +37,11 @@
     const formData = new FormData(e.target);
     const username = formData.get("username");
     const password = formData.get("password");
+    const confirmPassword = formData.get("confirmPassword");
 
     try {
       // Call your API to register the user
-      await registerUser({ username, password });
+      await registerUser({ username, password, confirmPassword });
 
       const modal = document.getElementById(`register`);
       modal.close(); // Close the modal after adding the list
@@ -88,6 +89,13 @@
           name="password"
           class="input mb-4"
           placeholder="Mot de passe"
+          required
+        />
+        <input
+          type="password"
+          name="confirmPassword"
+          class="input mb-4"
+          placeholder="Confirmation du mot de passe"
           required
         />
         <div class="flex justify-center">
