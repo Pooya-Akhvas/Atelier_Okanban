@@ -2,7 +2,7 @@ import cors from "cors";
 import { xss } from "express-xss-sanitizer";
 import "dotenv/config";
 import express from "express";
-import { errorHandler } from "./middlewares/common.middleware.js";
+import { authenticate, errorHandler } from "./middlewares/common.middleware.js";
 import listRoutes from "./routes/list.routes.js";
 import cardRoutes from "./routes/card.routes.js";
 import tagRoutes from "./routes/tag.routes.js";
@@ -19,10 +19,14 @@ app.use(cors());
 // Permet de proteger notre API contre le XSS
 app.use(xss());
 
+app.use("/auth", authRoutes);
+
+// On ajoute notre middleware d'authentification
+app.use(authenticate);
+
 app.use("/lists", listRoutes);
 app.use("/cards", cardRoutes);
 app.use("/tags", tagRoutes);
-app.use("/auth", authRoutes);
 
 app.use(errorHandler);
 app.listen(PORT, () => {
