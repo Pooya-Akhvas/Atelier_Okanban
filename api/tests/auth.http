@@ -1,0 +1,13 @@
+GET http://localhost:3000/auth/me
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJpYXQiOjE3NzAxOTQwNTMsImV4cCI6MTc3MDI4MDQ1M30.4FELHb0GGUlwEb0Ztq6OsH4H3nvZihcPpaej1ogI-qc
+
+###
+
+POST http://localhost:3000/auth/login
+content-type: application/json
+
+{
+    "username": "toto",
+    "password": "123456789"
+}
