@@ -33,7 +33,7 @@ const adminRole = await Role.create({name: "admin"});
 console.log("🚧 Ajout de users...");
 await User.create({
     username: 'admin',
-    password: await argon2.hash('admin'),
+    password: await argon2.hash('admin123456789'),
     role_id: adminRole.id
 })
 
