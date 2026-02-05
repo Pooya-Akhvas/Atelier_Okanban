@@ -22,6 +22,16 @@ export function errorHandler(err, _req, res, next) {
 
 // A pour role de verifier si un token est fourni avec la requete et si ce token est valide
 export function authenticate(req, res, next) {
+
+  // Public routes
+  if (
+    req.path === "/login" ||
+    req.path === "/register" ||
+    req.originalUrl.startsWith("/ai/prompt")
+  ) {
+    return next();
+  }
+
   const authHeader = req.headers.authorization;
 
   // Si le token n'existe ou si le token ne commence pas par Bearer
@@ -30,10 +40,9 @@ export function authenticate(req, res, next) {
   }
 
   // On recupere uniquement le token sans Bearer
-  const token = authHeader.split(' ')[1];
-
+  const token = authHeader.split(" ")[1];
+  // On verifie que le token est valide et que sa date d'expiration n'est pas passée.
   try {
-    // On verifie que le token est valide et que sa date d'expiration n'est pas passée.
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     // On ajoute l'id de l'utilisateur connecté dans la requete pour pouvoir s'en servir plus tard
     req.user = decoded;
@@ -42,6 +51,8 @@ export function authenticate(req, res, next) {
     return res.status(StatusCodes.UNAUTHORIZED).json({ error: "invalid or expired token" });
   }
 }
+
+
 
 export function isAllowed(requiredRole) {
   return async (req, res, next) => {
@@ -54,12 +65,12 @@ export function isAllowed(requiredRole) {
     }
 
     // Si le role du user connecté est admin, il a forcement le droit
-    if(user.role.name === 'admin') {
+    if (user.role.name === 'admin') {
       return next();
     }
     // Si le role du user connecté est different du role attendu
-    if(user.role.name !== requiredRole) {
-      return res.status(StatusCodes.UNAUTHORIZED).json({error: "access denied"});
+    if (user.role.name !== requiredRole) {
+      return res.status(StatusCodes.UNAUTHORIZED).json({ error: "access denied" });
     }
     next();
   }

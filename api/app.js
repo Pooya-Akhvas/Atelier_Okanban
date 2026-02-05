@@ -7,6 +7,7 @@ import listRoutes from "./routes/list.routes.js";
 import cardRoutes from "./routes/card.routes.js";
 import tagRoutes from "./routes/tag.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import { publicRouter, protectedRouter } from "./routes/mistral.routes.js";
 
 const PORT = process.env.PORT || 3000;
 
@@ -21,12 +22,19 @@ app.use(xss());
 
 app.use("/auth", authRoutes);
 
+// Mistral public routes (/prompt only)
+app.use("/ai", publicRouter);
+
 // On ajoute notre middleware d'authentification
 app.use(authenticate);
+
+// Mistral protected paths (spellcheck + translate)
+app.use("/ai", protectedRouter); 
 
 app.use("/lists", listRoutes);
 app.use("/cards", cardRoutes);
 app.use("/tags", tagRoutes);
+
 
 app.use(errorHandler);
 app.listen(PORT, () => {
